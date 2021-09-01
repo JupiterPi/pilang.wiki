@@ -1,4 +1,4 @@
-This is a short guide on how to install pilang on your computer. To learn pilang, see the [[Crashcourse|Crashcourse]] and the [[Beginners Crashcourse|Beginners Crashcourse]]. 
+This is a short guide on how to install pilang on your computer. To learn pilang, see the [[Guide]] and the [[Beginners Guide]]. 
 
 There are two ways to install pilang: Either you use the custom-made installer, or you do the installer's job manually. If you want to install pilang on an operating system other than Windows, you *cannot use* the installer and latter is your way to go. 
 
