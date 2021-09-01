@@ -44,9 +44,13 @@ java -jar <yourPathTo>/pilang.jar "$@"
 
 Then, run `chmod +x pilang` to make the shell script file actually executable. Next, you want to be able to run the script from anywhere and not have to specify the absolute path. To do that, you can add `<yourPathTo>` to the `PATH` environment variable: `PATH=<yourPathTo>:$PATH` will do that for you. 
 
+## Mac
+
+I disrespect Apple devices. 
+
 # Running pilang
 
-After you installed pilang, you can create a new directory `scripts` anywhere. For this quick example, place two files there: 
+For a quick example, create a new directory `scripts` anywhere and place two files there: 
 
 Script `hello.pi`:
 ```pilang
