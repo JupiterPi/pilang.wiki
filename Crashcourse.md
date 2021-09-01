@@ -44,3 +44,40 @@ debug.print_int(sum(3, 5));  // console: 8
 hello();  // console: Hello World!
 ```
 The name of the variable that contains the function as its value (here that's `sum` and `hello`) are resolved to the function literal like any other variable. The parentheses with the parameters (or no parameters in the second case with `hello()`) actually call the function and make the function's return value their value. 
+
+# Scopes 
+
+Scopes in pilang, like in most languages, are an area in which variables (and thus functions) can exist. Scopes are also in a hierarchy. On the very top of the scope hierarchy are the scripts, which just coexist and have no particular order. Every script is a scope. Then, there are a number of structures that each form a sub-scope: 
+- functions (a sub-scope of the scope they are created in, not the scope they are called from)
+- `if`/`else`, `for` and `while` structures (also a sub-scope of the scope they are part of)
+
+Scopes have an effect on the code only through variable resolution. Sub-scopes can reference variables of their parent scopes, but if the sub-scopes themselves define variables of the same name, they have priority over the parent scopes' variables and the parent scopes' variables are ignored for variable resolution. 
+
+Scripts can also import other scripts in two ways: `notice` and `integrate`. Those keywords form instructions of the form `notice <scriptName>;` and `integrate <scriptName>;`. When a script is imported (`notice`-ed or `integrate`-ed), the home script can reference that script's variables in the form `<scriptName>.<variableName>`. In addition to that, `integrate`-ed scripts' variables can also be used using just `<variableName>`. To differentiate variables, you can also use the syntax `self.<variableName>` for variables of the own script. 
+
+# Scripts
+
+## Manifest Files
+
+Every application (multiple scripts joined together) has its origin in a Manifest File (`*.pm`). A Manifest File specifies which scripts to use, and in what order to execute them. An example manifest file (`hello.pm` from the [[Setup]] guide): 
+```
+debug
+hello.pi
+```
+This specifies that the built-in `debug` (see chapter "Native Scripts") script should be loaded in first, and then the `hello` script that lies in the directory where the manifest file (`hello.pm`) is also located (and where the `pilang` command is executed) as the file `hello.pi`. Otherwise, the `hello` script could not import the `debug` script, because it would not have existed at the point of its creation. 
+
+## Native Scripts
+
+There are some scripts that are built into the pilang runtime itself and that can be used in an application without a file of them (as shown above). Currently, that's only the `debug` script, but others, like a `lists` script will be added. 
+
+### The `debug` Script
+
+The `debug` script provides functions for printing things to the console. With an example each and the corresponding console output, these are the functions: 
+```pilang
+debug.print("some text");  // some text
+debug.println();           //            (prints an empty line)
+debug.print_int(42);       // 42
+debug.print_float(3.14);   // 3.14
+debug.print_bool(true);    // true
+debug.print_char('a');     // 'a'
+```
