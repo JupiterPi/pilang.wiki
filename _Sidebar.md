@@ -1,4 +1,4 @@
 - [[Home]]
 - [[Setup]]
-- [[Crashcourse]]
-- [[Beginners Crashcourse]]
+- [[Guide]]
+- [[Beginners Guide]]
