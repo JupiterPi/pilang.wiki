@@ -71,4 +71,4 @@ $ pilang hello.pm
 Hello World!
 ```
 
-You have now successfully installed pilang! If you had any problems, feel free to contact me through this repo's [Discussions](https://github.com/JupiterPi/pilang/discussions) page. 
+You have now successfully installed pilang! If you had any problems, please inform me (see below). 
