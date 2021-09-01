@@ -2,9 +2,9 @@ This is a short guide for programmers to learn pilang. If you have no coding exp
 
 # THIS PAGE IS CURRENTLY UNDER CONSTRUCTION
 
-# Variables
+# Values
 
-## Values
+## Values and Data Types
 
 There are common base types in pilang: `int`, `float`, `bool`, `char`. Data types consist of a base type, extended by specifiers: `[]` for arrays and `()` for functions (in pilang, functions are just values of type `...()` that are assigned to a variable, see chapter "Functions"). 
 
@@ -14,7 +14,29 @@ Strings in pilang, for example `"hello"`, are converted to `char[]` before execu
 
 In most cases, you cannot operator on values of different types, e. g. `3 + 5.7` will throw an error on runtime. On the other hand, a comparison `3 == 3.0` is perfectly valid and will return `false`, because of the mismatching data types. 
 
-## Working with Variables
+## Operations
+
+There are a number of numeric operations, which can be performed on both `int` and `float` values. Those are: 
+- `+` for addition
+- `-` for subtraction
+- `*` for multiplication
+- `/` for division
+
+`*` and `/` have priority over `+` and `-`. 
+
+There are also comparison operations, which can be performed on any data type. Those are: 
+- `==` returns true if both values are *the same data type* and equal
+- `!=` returns `==` but inverted
+- `>` returns true if the left value is greater than the right value
+- `<` returns `>` but mirrored
+- `>=` returns true if the left value is equal to or greater than the right value
+- `<=` returns `>=` but mirrored
+
+And there are logical operations, which can only be performed on values of `bool` data type. Those are: 
+- `&&` return true if both values are true (logical AND)
+- `||` return true if either *or* both of the values are true (logical OR)
+
+## Variables
 
 To define a variable in the current scope (see chapter "Scopes"), use the syntax `<type> <name> = <value>;` (note: every statement in pilang is ended on a semicolon `;`), for example `int foo = 42;` or `bool[] bar = [true, false, false];`. 
 
