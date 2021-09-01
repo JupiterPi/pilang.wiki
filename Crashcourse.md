@@ -1,5 +1,7 @@
 This is a short guide for programmers to learn pilang. If you have no coding experience, visit the [[Beginners Crashcourse|Beginners Crashcourse]]. 
 
+# THIS PAGE IS CURRENTLY UNDER CONSTRUCTION
+
 # Variables
 
 ## Values
