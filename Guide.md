@@ -1,7 +1,5 @@
 This is a guide for programmers to learn pilang. If you have no coding experience, visit the [[Beginners Guide]]. 
 
-# THIS PAGE IS CURRENTLY UNDER CONSTRUCTION
-
 # Values
 
 ## Values and Data Types
