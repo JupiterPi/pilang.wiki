@@ -8,11 +8,11 @@ This is a guide for programmers to learn pilang. If you have no coding experienc
 
 There are common base types in pilang: `int`, `float`, `bool`, `char`. Data types consist of a base type, extended by specifiers: `[]` for arrays and `()` for functions (in pilang, functions are just values of type `...()` that are assigned to a variable, see chapter "Functions"). 
 
-Most things are or can be converted to a value, e. g. `5` is a literal of type `int`, `3.14` a literal of type `float`, `['a', 'b', 'c']` an array literal of type `char[]`, `int(int a, int b){return a + b}` a function literal of type `int()`, `foo` a variable reference (resolved to whatever type `foo` is). Further, an expression like `5 + 3` is an operation "+" of two `int` values, and therefore also of type `int`. Larger expressions like `5 + (3 * 2 -1)` are also parsed as a single value, in this case of type `int`, on runtime. 
+Most things are or can be converted to a value, e. g. `5` is a literal of type `int`, `3.14` a literal of type `float`, `['a', 'b', 'c']` an array literal of type `char[]`, `int(int a, int b){return a + b}` a function literal of type `int()`, `foo` a variable reference (resolved to whatever type `foo` is). Further, an expression like `5 + 3` is an operation "+" of two `int` values, and therefore also of type `int`. Larger expressions like `5 + (3 * 2 - 1)` are also parsed as a single value, in this case of type `int`, on runtime. 
 
 Strings in pilang, for example `"hello"`, are converted to `char[]` before execution. In this example, `"hello"` is converted to `['h', 'e', 'l', 'l', 'o']` immediately. 
 
-In most cases, you cannot operator on values of different types, e. g. `3 + 5.7` will throw an error on runtime. On the other hand, a comparison `3 == 3.0` is perfectly valid and will return `false`, because of the mismatching data types. 
+In most cases, you cannot perform an operation on values of different types, e. g. `3 + 5.7` will throw an error on runtime. On the other hand, a comparison `3 == 3.0` is perfectly valid and will return `false`, because of the mismatching data types. 
 
 ## Operations
 
@@ -73,13 +73,13 @@ This function doesn't return anything, so `void` is the data type for the job. A
 These two functions can be called in the following way: 
 ```pilang
 debug.print_int(sum(3, 5));  // console: 8
-hello();  // console: Hello World!
+hello();                     // console: Hello World!
 ```
 The name of the variable that contains the function as its value (here that's `sum` and `hello`) are resolved to the function literal like any other variable. The parentheses with the parameters (or no parameters in the second case with `hello()`) actually call the function and make the function's return value their value. 
 
 # Scopes 
 
-Scopes in pilang, like in most languages, are an area in which variables (and thus functions) can exist. Scopes are also in a hierarchy. On the very top of the scope hierarchy are the scripts, which just coexist and have no particular order. Every script is a scope. Then, there are a number of structures that each form a sub-scope: 
+Scopes in pilang, like in most languages, are a space in which variables (and thus functions) can exist. Scopes are also in a hierarchy. On the very top of the scope hierarchy are the scripts, which just coexist and have no particular order. Every script is a scope. Then, there are a number of structures that each form a sub-scope: 
 - functions (a sub-scope of the scope they are created in, not the scope they are called from)
 - `if`/`else`, `for` and `while` structures (also a sub-scope of the scope they are part of)
 
