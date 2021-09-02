@@ -44,6 +44,16 @@ For assigning a new value to an existing variable, the syntax `<name> = <value>;
 
 To use a variable's value in code, just write the variable's name (`<name>`). It will be resolved to a variable reference, a value of data type equal to the variable's data type whose value is the value saved in the variable. 
 
+### Increment Operators
+
+In pilang, you can also use the common increment operators (`++` and `--`) on variables of `int` type. Example: 
+
+```pilang
+int foo = 4;  // foo == 4
+foo++;        // foo == 5
+foo--;        // foo == 4
+```
+
 ## Functions
 
 As mentioned already, functions in pilang are expressed as values of the syntax `<returnType>(<parameters...>){<code>}`. Their types are their return type with the `()` specification, e. g. `int()`. Here is an example for a function that adds two numbers: 
