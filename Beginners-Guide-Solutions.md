@@ -60,6 +60,8 @@ Hier sehen Sie auch gut, dass die Ausgabe etwas mehr enthält als einfach nur de
 
 ## 1. Variablen
 
+## 1.1 Grundlagen von Variablen
+
 ### Lösung zu Übung 1.1.1: Mit Variablen arbeiten
 
 **Aufgabe** Erstellen Sie eine `float` Variable `height` und weisen Sie ihr den Wert `2.5` zu. Ändern Sie den Wert zu `2.7`. Anschließend soll einer neuen Variable `maxHeight` (vom selben Typ), der Wert von `height` zugewiesen werden.
@@ -104,3 +106,26 @@ Variable{name='initial', type=char, value=''J''}
 Variable{name='pi', type=float, value='3.14'}   
 Variable{name='sanity', type=bool, value='true'}
 ```
+
+## 1.2 Rechnen
+
+### Lösungen zu Übung 1.2.1: Rechenreihenfolge
+
+**Aufgabe** Lösen Sie folgende zwei Terme auf: `4-2 * 10` und `0.5 + 0.5 * (7.0 - 6.9)`.
+
+**Lösung**
+
+`4-2 * 10` = `4 - 2 * 10` = `4 - 20` = `-16`
+
+`0.5 + 0.5 * (7.0 - 6.9)` = `0.5 + 0.5 * 0.1` = `0.5 + 0.05` = `0.55`
+
+### Lösungen zu Übung 1.2.2: Vergleichsoperatoren
+
+**Aufgabe und Lösung** Bestimmen Sie die Ergebnisse der folgenden Ausdrücke:
+- `200 == 200` ist `true`
+- `4.0 != 4` ist `true`
+- `6 != 7` ist `true`
+- `4 > 4` ist `false`
+- `7 <= 7` ist `true`
+- `5 >= 3.9` ist `false`
+- `true || true` ist `true`
