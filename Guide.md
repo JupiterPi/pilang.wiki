@@ -14,7 +14,7 @@ In most cases, you cannot perform an operation on values of different types, e. 
 
 ## Operations
 
-There are a number of numeric operations, which can be performed on both `int` and `float` values. Those are: 
+There are a number of numeric operations, which can be performed either `int` or `float` values (not mixed). Those are: 
 - `+` for addition
 - `-` for subtraction
 - `*` for multiplication
@@ -25,6 +25,8 @@ There are a number of numeric operations, which can be performed on both `int` a
 There are also comparison operations, which can be performed on any data type. Those are: 
 - `==` returns true if both values are *the same data type* and equal
 - `!=` returns `==` but inverted
+
+The numeric comparison operations can only be performed on either `int` or `float` values: 
 - `>` returns true if the left value is greater than the right value
 - `<` returns `>` but mirrored
 - `>=` returns true if the left value is equal to or greater than the right value
