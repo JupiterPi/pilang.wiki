@@ -1,4 +1,4 @@
 - [[Home]]
 - [[Setup]]
 - [[Guide]]
-- [[Beginners Guide]]
+- [[Beginners Guide]] ([[Solutions|Beginners Guide Solutions]])
