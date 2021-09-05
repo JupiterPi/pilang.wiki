@@ -56,4 +56,50 @@ Für die folgende Übung ist es wichtig, dass pilang auf Ihrem Computer installi
 
 **Lösungen** auch natürlich wieder bei [[Beginners Guide Solutions]]
 
-## 1.2 coming soon...
+## 1.2 Rechnen
+
+Natürlich kann man in pilang auch rechnen. 
+
+Es gibt zuerst die normalen Rechenzeichen `+`, `-`, `*` und `/`, wobei auch die Punkt-vor-Strich-Regel beachtet wird. Klammern `(` und `)` sind auch möglich und funktionieren ganz normal (Klammer vor Punkt vor Strich), besondere innere Klammern gibt es aber nicht (keine `[]` oder `{}`), diese werden später noch gebraucht werden. Beispiel: `5 + 3 * (4 / 2)` = `5 + 3 * 2` = `5 + 6` = `11`. 
+
+Dann gibt es noch Vergleichs-Operatoren, also Operatoren, die zwei Werte vergleichen können. Das sind zuerst einmal `==` und `!=`. `==` testet auf Gleichheit: 
+- Das "Ergebnis" von `3 == 3` ist `true`, weil `3` dasselbe ist wie `3`, 
+- das Ergebnis von `5 == 7` ist aber `false`, weil `5` ja nicht `7` ist. 
+- Allerdings wird aus `1 == 1.0` aber auch `false`, weil `1` vom Typ `int` und `1.0` (wegen dem Komma) vom Typ `float` ist. `==` ist also auch `false`, wenn *der Typ unterschiedlich ist*. 
+
+`!=` ist genauso wie `==`, aber einfach das umgekehrte Ergebnis. So ist 
+- `3 != 3` `false` (es ist nicht wahr, dass `3` und `3` unterschiedlich sind), 
+- `5 != 7` ist `true` (weil `5` und `7` unterschiedlich sind) und 
+- `1 != 1.0` ist `true` (wegen dem unterschiedlichen Datentyp). 
+
+Weitere Vergleichs-Operatoren sind `<`, `>`, `<=` und `>=`, welche auch ganz normal funktionieren. Beispiele:
+- `5.83 < 10.3` ist `true` (`5.83` *ist* kleiner als `10.3`), 
+- `3 > 5` ist `false` (`3` ist kleiner / nicht größer als `5`), 
+- `5 <= 5` ist `true` (`5` ist kleiner oder gleich `5`), 
+- `7.1 >= 10.4` ist `false` (`7` ist nicht größer oder gleich `10`), aber
+- `5.3 < 10` ist `false` (aus demselben Datentyp-Grund wie bei `==`: `int` und `float` können nicht verglichen werden). 
+
+Zu guter letzt gibt es noch die logischen Operatoren `&&` und `||`. `&&` wird das logische Und genannt, `||` das logische Oder. Diese Operatoren können nur für `bool` Werte verwendet werden. Das Ergebnis von einer `&&`-Operation ist nur `true`, wenn beide Werte `true` sind. Bei `||` reicht es aus, wenn ein Wert `true` ist, es dürfen aber auch beide `true` sein. Beispiele: 
+- `true && true` ist `true` (da beide `true`), 
+- `false && true` ist `false` (nicht beide `true`), 
+- `false || true` ist `true` (da mindestens eines `true`), 
+- `false || false` ist `false` (da nicht mindestens eines `true`). 
+
+### Übung 1.2.1: Rechenreihenfolge
+
+**Aufgabe** Lösen Sie folgende zwei Terme auf: `4-2 * 10` und `0.5 + 0.5 * (7.0 - 6.9)`. 
+
+**Lösungshinweis** Tun Sie auf die Art und Weise, wie sie oben beschrieben ist: `5 + 3 * (4 / 2)` = `5 + 3 * 2` = `5 + 6` = `11`
+
+### Übung 1.2.2: Vergleichsoperatoren
+
+**Aufgabe** Bestimmen Sie die Ergebnisse der folgenden Ausdrücke: 
+- `200 == 200`
+- `4.0 != 4`
+- `6 != 7`
+- `4 > 4`
+- `7 <= 7`
+- `5 >= 3.9`
+- `true || true`
+
+## 1.3 coming soon...
