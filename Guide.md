@@ -1,105 +1,115 @@
-**(EN)** This is a short guide for people with no coding experience to learn the fundamentals of pilang. (If you do have coding experience, the [[normal Guide|Guide]] will be the better choice for you.) THIS PAGE IS WORK IN PROGRESS
+This is a guide for programmers to learn pilang. If you have no coding experience, visit the [[Beginners Guide]]. 
 
-**(DE)** Hier finden Sie eine kurze Übersicht über die wichtigsten Funktionalitäten von pilang. Sollten Sie bereits Programmiererfahrung haben, ist der normale [[Guide]] besser für Sie geeignet.
+# Values
 
-# DIESE SEITE IST NOCH NICHT FERTIG
+## Values and Data Types
 
-pilang ist eine imperative Programmiersprache, das heißt, dass ein Programm aus einer Liste von Befehlen besteht, die in einer vorgegebenen Reihenfolge ausgeführt werden (weitere Beispiele von imperativen Programmiersprachen sind Java, Python, oder auch Scratch). Jeder Befehl wird von einem Semikolon abgeschlossen.
+There are common base types in pilang: `int`, `float`, `bool`, `char`. Data types consist of a base type, extended by specifiers: `[]` for arrays and `()` for functions (in pilang, functions are just values of type `...()` that are assigned to a variable, see chapter "Functions"). 
 
-# 1. Variablen
+Most things are or can be converted to a value, e. g. `5` is a literal of type `int`, `3.14` a literal of type `float`, `['a', 'b', 'c']` an array literal of type `char[]`, `int(int a, int b){return a + b}` a function literal of type `int()`, `foo` a variable reference (resolved to whatever type `foo` is). Further, an expression like `5 + 3` is an operation "+" of two `int` values, and therefore also of type `int`. Larger expressions like `5 + (3 * 2 - 1)` are also parsed as a single value, in this case of type `int`, on runtime. 
 
-## 1.1 Grundlagen von Variablen
+Strings in pilang, for example `"hello"`, are converted to `char[]` before execution. In this example, `"hello"` is converted to `['h', 'e', 'l', 'l', 'o']` immediately. 
 
-Variablen sind kleine Speichereinheiten, die aus einem Namen, einem Datentyp und einem Wert bestehen. Eine Variable könnte zum Beispiel `age` heißen, vom Typ `int` (Ganzzahl) sein und den Wert `13` haben. Der Befehl, um eine neue Variable zu erstellen, ist nach dem folgenden Muster aufgebaut: `<Typ> <Name> = <Wert>;`, wobei `<Typ>` durch den Datentyp (hier `int`), `<Name>` durch den Namen (hier `age`) und `Wert` durch den Wert (hier `13`) ersetzt wird. Für dieses Beispiel lautet der Befehl also:
+In most cases, you cannot perform an operation on values of different types, e. g. `3 + 5.7` will throw an error on runtime. On the other hand, a comparison `3 == 3.0` is perfectly valid and will return `false`, because of the mismatching data types. 
+
+## Operations
+
+There are a number of numeric operations, which can be performed either `int` or `float` values (not mixed). Those are: 
+- `+` for addition
+- `-` for subtraction
+- `*` for multiplication
+- `/` for division
+
+`*` and `/` have priority over `+` and `-`. 
+
+There are also comparison operations, which can be performed on any data type. Those are: 
+- `==` returns true if both values are *the same data type* and equal
+- `!=` returns `==` but inverted
+
+The numeric comparison operations can only be performed on either `int` or `float` values: 
+- `>` returns true if the left value is greater than the right value
+- `<` returns `>` but mirrored
+- `>=` returns true if the left value is equal to or greater than the right value
+- `<=` returns `>=` but mirrored
+
+And there are logical operations, which can only be performed on values of `bool` data type. Those are: 
+- `&&` return true if both values are true (logical AND)
+- `||` return true if either *or* both of the values are true (logical OR)
+
+## Variables
+
+To define a variable in the current scope (see chapter "Scopes"), use the syntax `<type> <name> = <value>;` (note: every statement in pilang is ended on a semicolon `;`), for example `int foo = 42;` or `bool[] bar = [true, false, false];`. 
+
+For assigning a new value to an existing variable, the syntax `<name> = <value>;` is used. 
+
+To use a variable's value in code, just write the variable's name (`<name>`). It will be resolved to a variable reference, a value of data type equal to the variable's data type whose value is the value saved in the variable. 
+
+### Increment Operators
+
+In pilang, you can also use the common increment operators (`++` and `--`) on variables of `int` type. Example: 
+
 ```pilang
-int age = 13;
+int foo = 4;  // foo == 4
+foo++;        // foo == 5
+foo--;        // foo == 4
 ```
 
-Variablen heißen Variablen, weil ihr Wert *variabel* ist, also nachträglich änderbar. Um den Wert einer bereits bestehenden Variable neu zu setzen, verwendet man einen Befehl nach dem Muster `<Name> = <Wert>;`, wobei `<Name>` wieder durch den Namen (`age`) und `<Wert>` durch den neuen Wert zu ersetzen ist. Im folgenden Beispiel wird `age` vom bisherigen `13` auf `14` gesetzt:
+## Functions
+
+As mentioned already, functions in pilang are expressed as values of the syntax `<returnType>(<parameters...>){<code>}`. Their types are their return type with the `()` specification, e. g. `int()`. Here is an example for a function that adds two numbers: 
 ```pilang
-age = 14;
+int() sum = int(int a, int b) {
+    return a + b;
+};
 ```
-
-Es wäre witzlos, einen Wert zu speichern, könnte man ihn nicht wieder aufrufen. Um den Wert einer Variable zu verwenden, schreibt man einfach `<Name>` den Namen der Variable. Im folgenden Beispiel wird eine neue Variable `personAge` erstellt, der direkt der Wert der Variable `age` zugewiesen wird:
+As you can see, a classical `return` statement is used. Here is another example of a function that prints out "Hello World!": 
 ```pilang
-int personAge = age;
+void() hello = void() {
+    debug.print("Hello World!");
+};
 ```
-Es sollte darauf hingewiesen werden, dass der Wert von `personAge` unverändert bleibt, wenn man den Wert von `age` ändert. Mit dem obigen Befehl wird *nur der Wert* der Variable `age` abgerufen und `personAge` zugewiesen.
+This function doesn't return anything, so `void` is the data type for the job. Also, the function does not take any parameters, so the parentheses after the second "`void`" are empty. 
 
-Aber Variablen können natürlich nicht nur wie bisher von Datentyp `int` sein. Es gibt in pilang folgende Datentypen: 
+These two functions can be called in the following way: 
+```pilang
+debug.print_int(sum(3, 5));  // console: 8
+hello();                     // console: Hello World!
+```
+The name of the variable that contains the function as its value (here that's `sum` and `hello`) are resolved to the function literal like any other variable. The parentheses with the parameters (or no parameters in the second case with `hello()`) actually call the function and make the function's return value their value. 
 
-- `int` ist der Datentyp für gebräuchliche Zahlen. Alle positiven und negativen Ganzzahlen (einschließlich `0`) können in einer `int` Variable gespeichert werden (strenggenommen gibt es eine Ober-/Untergrenze bei etwa 2 Milliarden, aber das ist für die meisten Anwendungsfälle egal). Bsp: `0`, `1`, `42`, `-3`, `2021`
-- `float` ist sehr ähnlich zu `int`, speichert also auch Zahlen, aber es sind auch Kommazahlen möglich. "Float" steht für Gleitkommazahl, was ein recht kompliziertes Verfahren der Speicherung von Zahlen ist, aber im Allgemeinen sind `float` einfach Kommazahlen. Bsp: `1.0`, `0.3`, `3.14`, `0.009`, `33.33333`
-- `bool` steht für "Boolsche Werte" und ist ein Datentyp zur Speicherung von nur zwei Werten: `true` und `false`, "ja" und "nein", "wahr" und "falsch". Bsp: `true`, `false`
-- `char` ist der letzte Datentyp. `char` steht für "character", also "Buchstabe", und kann alle Buchstaben und (Sonder-)Zeichen als Wert annehmen. Bsp: `'a'`, `'A'`, `'?'`, `','`
+# Scopes 
 
-### Übung 1.1.1: Mit Variablen arbeiten
+Scopes in pilang, like in most languages, are a space in which variables (and thus functions) can exist. Scopes are also in a hierarchy. On the very top of the scope hierarchy are the scripts, which just coexist and have no particular order. Every script is a scope. Then, there are a number of structures that each form a sub-scope: 
+- functions (a sub-scope of the scope they are created in, not the scope they are called from)
+- `if`/`else`, `for` and `while` structures (also a sub-scope of the scope they are part of)
 
-Für die folgende Übung ist es wichtig, dass pilang auf Ihrem Computer installiert ist. Eine kurze Anleitung (englischsprachig) finden Sie dazu bei [[Setup]], alternativ ist eine nicht ganz so umfassende, aber leichtere, Anleitung bei den [[Lösungen|Beginners Guide Solutions]] beigelegt. 
+Scopes have an effect on the code only through variable resolution. Sub-scopes can reference variables of their parent scopes, but if the sub-scopes themselves define variables of the same name, they have priority over the parent scopes' variables and the parent scopes' variables are ignored for variable resolution. 
 
-**Aufgabe** Erstellen Sie eine `float` Variable `height` und weisen Sie ihr den Wert `2.5` zu. Ändern Sie den Wert zu `2.7`. Anschließend soll einer neuen Variable `maxHeight` (vom selben Typ), der Wert von `height` zugewiesen werden.
+Scripts can also import other scripts in two ways: `notice` and `integrate`. Those keywords form instructions of the form `notice <scriptName>;` and `integrate <scriptName>;`. When a script is imported (`notice`-ed or `integrate`-ed), the home script can reference that script's variables in the form `<scriptName>.<variableName>`. In addition to that, `integrate`-ed scripts' variables can also be used using just `<variableName>`. To differentiate variables, you can also use the syntax `self.<variableName>` for variables of the own script. 
 
-**Lösungshinweis** Da das Skript selbst keine Ausgabe erzeugt, kann es hilfreich sein, sich die erstellten Variablen und ihre Werte ausgeben zu lassen. Lesen Sie dazu oben das Kapitel "Variablen anzeigen lassen" unter dem Installationsleitfaden bei den [[Lösungen|Beginners Guide Solutions]]. 
+# Scripts
 
-**Lösungen** [[Beginners Guide Solutions]]
+## Manifest Files
 
-### Übung 1.1.2: Verschiedene Datentypen
+Every application (multiple scripts joined together) has its origin in a Manifest File (`*.pm`). A Manifest File specifies which scripts to use, and in what order to execute them. An example manifest file (`hello.pm` from the [[Setup]] guide): 
+```
+debug
+hello.pi
+```
+This specifies that the built-in `debug` (see chapter "Native Scripts") script should be loaded in first, and then the `hello` script that lies in the directory where the manifest file (`hello.pm`) is also located (and where the `pilang` command is executed) as the file `hello.pi`. Otherwise, the `hello` script could not import the `debug` script, because it would not have existed at the point of its creation. 
 
-**Aufgabe** Erstellen Sie die folgenden Variablen: 
+## Native Scripts
 
-1. `age` trägt Ihr Alter
-2. `initial` trägt den Anfangsbuchstaben Ihres Namens
-3. `pi` trägt die Kreiszahl Pi auf zwei Stellen genau
-4. `sanity` trägt die Tatsache, ob Sie pilang mögen
+There are some scripts that are built into the pilang runtime itself and that can be used in an application without a file of them (as shown above). Currently, that's only the `debug` script, but others, like a `lists` script will be added. 
 
-**Lösungshinweis** Das genaue Skript und vor allem die Datentypen müssen Sie sich selbst ausdenken.
+### The `debug` Script
 
-**Lösungen** auch natürlich wieder bei [[Beginners Guide Solutions]]
-
-## 1.2 Rechnen
-
-Natürlich kann man in pilang auch rechnen. 
-
-Es gibt zuerst die normalen Rechenzeichen `+`, `-`, `*` und `/`, wobei auch die Punkt-vor-Strich-Regel beachtet wird. Klammern `(` und `)` sind auch möglich und funktionieren ganz normal (Klammer vor Punkt vor Strich), besondere innere Klammern gibt es aber nicht (keine `[]` oder `{}`), diese werden später noch gebraucht werden. Beispiel: `5 + 3 * (4 / 2)` = `5 + 3 * 2` = `5 + 6` = `11`. 
-
-Dann gibt es noch Vergleichs-Operatoren, also Operatoren, die zwei Werte vergleichen können. Das sind zuerst einmal `==` und `!=`. `==` testet auf Gleichheit: 
-- Das "Ergebnis" von `3 == 3` ist `true`, weil `3` dasselbe ist wie `3`, 
-- das Ergebnis von `5 == 7` ist aber `false`, weil `5` ja nicht `7` ist. 
-- Allerdings wird aus `1 == 1.0` aber auch `false`, weil `1` vom Typ `int` und `1.0` (wegen dem Komma) vom Typ `float` ist. `==` ist also auch `false`, wenn *der Typ unterschiedlich ist*. 
-
-`!=` ist genauso wie `==`, aber einfach das umgekehrte Ergebnis. So ist 
-- `3 != 3` `false` (es ist nicht wahr, dass `3` und `3` unterschiedlich sind), 
-- `5 != 7` ist `true` (weil `5` und `7` unterschiedlich sind) und 
-- `1 != 1.0` ist `true` (wegen dem unterschiedlichen Datentyp). 
-
-Weitere Vergleichs-Operatoren sind `<`, `>`, `<=` und `>=`, welche auch ganz normal funktionieren. Beispiele:
-- `5.83 < 10.3` ist `true` (`5.83` *ist* kleiner als `10.3`), 
-- `3 > 5` ist `false` (`3` ist kleiner / nicht größer als `5`), 
-- `5 <= 5` ist `true` (`5` ist kleiner oder gleich `5`), 
-- `7.1 >= 10.4` ist `false` (`7` ist nicht größer oder gleich `10`), aber
-- `5.3 < 10` ist `false` (aus demselben Datentyp-Grund wie bei `==`: `int` und `float` können nicht verglichen werden). 
-
-Zu guter letzt gibt es noch die logischen Operatoren `&&` und `||`. `&&` wird das logische Und genannt, `||` das logische Oder. Diese Operatoren können nur für `bool` Werte verwendet werden. Das Ergebnis von einer `&&`-Operation ist nur `true`, wenn beide Werte `true` sind. Bei `||` reicht es aus, wenn ein Wert `true` ist, es dürfen aber auch beide `true` sein. Beispiele: 
-- `true && true` ist `true` (da beide `true`), 
-- `false && true` ist `false` (nicht beide `true`), 
-- `false || true` ist `true` (da mindestens eines `true`), 
-- `false || false` ist `false` (da nicht mindestens eines `true`). 
-
-### Übung 1.2.1: Rechenreihenfolge
-
-**Aufgabe** Lösen Sie folgende zwei Terme auf: `4-2 * 10` und `0.5 + 0.5 * (7.0 - 6.9)`. 
-
-**Lösungshinweis** Tun Sie auf die Art und Weise, wie sie oben beschrieben ist: `5 + 3 * (4 / 2)` = `5 + 3 * 2` = `5 + 6` = `11`
-
-### Übung 1.2.2: Vergleichsoperatoren
-
-**Aufgabe** Bestimmen Sie die Ergebnisse der folgenden Ausdrücke: 
-- `200 == 200`
-- `4.0 != 4`
-- `6 != 7`
-- `4 > 4`
-- `7 <= 7`
-- `5 >= 3.9`
-- `true || true`
-
-## 1.3 coming soon...
+The `debug` script provides functions for printing things to the console. With an example each and the corresponding console output, these are the functions: 
+```pilang
+debug.print("some text");  // some text
+debug.println();           //            (prints an empty line)
+debug.print_int(42);       // 42
+debug.print_float(3.14);   // 3.14
+debug.print_bool(true);    // true
+debug.print_char('a');     // 'a'
+```
