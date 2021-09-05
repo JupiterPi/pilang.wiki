@@ -29,9 +29,9 @@ Es sollte darauf hingewiesen werden, dass der Wert von `personAge` unverändert 
 Aber Variablen können natürlich nicht nur wie bisher von Datentyp `int` sein. Es gibt in pilang folgende Datentypen: 
 
 - `int` ist der Datentyp für gebräuchliche Zahlen. Alle positiven und negativen Ganzzahlen (einschließlich `0`) können in einer `int` Variable gespeichert werden (strenggenommen gibt es eine Ober-/Untergrenze bei etwa 2 Milliarden, aber das ist für die meisten Anwendungsfälle egal). Bsp: `0`, `1`, `42`, `-3`, `2021`
-  - `float` ist sehr ähnlich zu `int`, speichert also auch Zahlen, aber es sind auch Kommazahlen möglich. "Float" steht für Gleitkommazahl, was ein recht kompliziertes Verfahren der Speicherung von Zahlen ist, aber im Allgemeinen sind `float` einfach Kommazahlen. Bsp: `1.0`, `0.3`, `3.14`, `0.009`, `33.33333`
-  - `bool` steht für "Boolsche Werte" und ist ein Datentyp zur Speicherung von nur zwei Werten: `true` und `false`, "ja" und "nein", "wahr" und "falsch". Bsp: `true`, `false`
-  - `char` ist der letzte Datentyp. `char` steht für "character", also "Buchstabe", und kann alle Buchstaben und (Sonder-)Zeichen als Wert annehmen. Bsp: `'a'`, `'A'`, `'?'`, `','`
+- `float` ist sehr ähnlich zu `int`, speichert also auch Zahlen, aber es sind auch Kommazahlen möglich. "Float" steht für Gleitkommazahl, was ein recht kompliziertes Verfahren der Speicherung von Zahlen ist, aber im Allgemeinen sind `float` einfach Kommazahlen. Bsp: `1.0`, `0.3`, `3.14`, `0.009`, `33.33333`
+- `bool` steht für "Boolsche Werte" und ist ein Datentyp zur Speicherung von nur zwei Werten: `true` und `false`, "ja" und "nein", "wahr" und "falsch". Bsp: `true`, `false`
+- `char` ist der letzte Datentyp. `char` steht für "character", also "Buchstabe", und kann alle Buchstaben und (Sonder-)Zeichen als Wert annehmen. Bsp: `'a'`, `'A'`, `'?'`, `','`
 
 ### Übung 1.1.1: Mit Variablen arbeiten
 
@@ -48,9 +48,9 @@ Für die folgende Übung ist es wichtig, dass pilang auf Ihrem Computer installi
 **Aufgabe** Erstellen Sie die folgenden Variablen: 
 
 1. `age` trägt Ihr Alter
-   1. `initial` trägt den Anfangsbuchstaben Ihres Namens
-   2. `pi` trägt die Kreiszahl Pi auf zwei Stellen genau
-   3. `sanity` trägt die Tatsache, ob Sie pilang mögen
+2. `initial` trägt den Anfangsbuchstaben Ihres Namens
+3. `pi` trägt die Kreiszahl Pi auf zwei Stellen genau
+4. `sanity` trägt die Tatsache, ob Sie pilang mögen
 
 **Lösungshinweis** Das genaue Skript und vor allem die Datentypen müssen Sie sich selbst ausdenken.
 
