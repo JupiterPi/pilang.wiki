@@ -1,1 +1,0 @@
-Feel free to contact me through this repo's [Discussions](https://github.com/JupiterPi/pilang/discussions) page or on Discord (JupiterPi#5268). 
